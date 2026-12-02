@@ -1,0 +1,110 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>CGRMS – College Grade Report Management System</title>
+<style>
+:root{--bg:#f4f6fb;--card:#fff;--ink:#1d2433;--mut:#667085;--line:#e1e5ee;--pri:#2b4c9b;--pri2:#e6edfb;--onpri:#fff;--ok:#15803d;--bad:#b42318;--warn:#b54708;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1420;--card:#171d2c;--ink:#e8ecf5;--mut:#98a2b3;--line:#2a3246;--pri:#7aa2ff;--pri2:#1f2a47;--onpri:#0f1420;--ok:#4ade80;--bad:#f87171;--warn:#fbbf24;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1420;--card:#171d2c;--ink:#e8ecf5;--mut:#98a2b3;--line:#2a3246;--pri:#7aa2ff;--pri2:#1f2a47;--onpri:#0f1420;--ok:#4ade80;--bad:#f87171;--warn:#fbbf24;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}*{box-sizing:border-box}
+body{margin:0;font:14px/1.5 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+h2{margin:0 0 12px;font-size:22px}h3{margin:24px 0 8px;font-size:16px}
+.app{display:grid;grid-template-columns:210px 1fr;grid-template-rows:auto 1fr;min-height:100vh}
+.hd{grid-column:1/3;display:flex;align-items:center;gap:12px;padding:12px 20px;background:var(--card);border-bottom:1px solid var(--line)}
+nav{padding:16px 12px;display:flex;flex-direction:column;gap:4px;border-right:1px solid var(--line);background:var(--card)}
+nav button{text-align:left;background:none;border:0;padding:9px 12px;border-radius:8px;color:var(--ink);font:inherit;cursor:pointer;white-space:nowrap}
+nav button.on{background:var(--pri2);color:var(--pri);font-weight:600}
+main{padding:24px;min-width:0;max-width:1100px;width:100%}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:12px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}.big{display:block;font-size:26px}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+table{width:100%;border-collapse:collapse}th,td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}tr:last-child td{border-bottom:0}
+input,select{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-width:0}
+input.n{width:84px}.err{border-color:var(--bad)}.srch{width:100%;max-width:380px;margin-bottom:10px}
+.b{font:inherit;background:var(--pri);color:var(--onpri);border:0;border-radius:8px;padding:9px 16px;cursor:pointer;font-weight:600}
+.b.s{background:none;color:var(--pri);border:1px solid var(--line)}.b.d{color:var(--bad)}
+.tag{padding:2px 10px;border-radius:99px;font-size:12px;font-weight:600;border:1px solid currentColor}
+.ok{color:var(--ok)}.warn{color:var(--warn)}.bad{color:var(--bad)}.m{color:var(--mut)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0;align-items:center}.sp{flex:1}.br{font-weight:700;color:var(--pri);font-size:16px}
+.note{background:var(--pri2);padding:10px 14px;border-radius:10px}.rh{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.lg{min-height:100vh;display:grid;place-items:center;padding:16px}
+.lc{width:min(400px,100%);background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px;display:grid;gap:12px}
+.lc h1{font-size:20px;margin:0}.lc p{margin:0}label{display:grid;gap:4px;font-weight:600;font-size:13px}label input{font-weight:400}
+.tabs{display:flex;gap:4px;background:var(--bg);padding:4px;border-radius:10px}
+.tabs button{flex:1;border:0;background:none;padding:8px;border-radius:8px;color:var(--ink);text-transform:capitalize;font:inherit;cursor:pointer}
+.tabs .on{background:var(--card);font-weight:600;box-shadow:0 0 0 1px var(--line)}
+a{color:var(--pri)}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:10px;opacity:0;pointer-events:none;transition:.2s;z-index:9}
+#toast.show{opacity:1;transform:translate(-50%,0)}#toast.bad{background:var(--bad);color:#fff}
+@media(max-width:820px){.app{grid-template-columns:1fr}.hd{grid-column:1;padding:10px 14px}nav{flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line);padding:8px}main{padding:16px}.hd .m{display:none}}
+@media print{:root:root:root{--bg:#fff;--card:#fff;--ink:#000;--mut:#444;--line:#999}body *{visibility:hidden}#rep,#rep *{visibility:visible}#rep{position:absolute;left:0;top:0;width:100%;border:0}}
+</style></head><body><div id="app"></div><div id="toast"></div>
+<script>
+const K='cgrms-v1',$=s=>document.querySelector(s),E=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const seed=()=>{const f=[['F101','Dr. Anita Verma'],['F102','Prof. Rohit Mehta'],['F103','Dr. Neha Joshi']].map(([id,name])=>({id,name,dept:'CSE (AI)'}));
+const c=[['C101','Data Structures',4,'F101',3,1],['C102','Database Systems',4,'F102',3,1],['C103','Software Engineering',3,'F103',3,0],['C104','Discrete Mathematics',3,'F101',2,1]].map(([id,name,cr,fid,sem,lk])=>({id,name,cr,fid,sem,lk,mi:40,me:60}));
+const s=[['S101','Aarav Sharma'],['S102','Diya Singh'],['S103','Kabir Jain'],['S104','Meera Rathore'],['S105','Rohan Gupta']].map(([id,name],i)=>({id,name,roll:'25EJCCA0'+(10+i),dept:'CSE (AI)',sem:3}));
+const m={};s.forEach((x,i)=>c.forEach((y,j)=>{if(y.id=='C103'&&i>2)return;m[x.id+'|'+y.id]={i:14+(i*7+j*5)%25,e:20+(i*11+j*7)%39}}));
+const pw={admin:'admin123'};f.forEach(x=>pw[x.id]='fac123');s.forEach(x=>pw[x.id]='stu123');
+return{f,c,s,m,pw,sc:[[90,'O',10],[80,'A+',9],[70,'A',8],[60,'B+',7],[50,'B',6],[40,'C',5],[0,'F',0]],log:[]}};
+let D;try{D=JSON.parse(localStorage.getItem(K))}catch(e){}
+if(!D||!D.sc)D=seed();
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(D))}catch(e){}};
+const S={r:'admin',u:null,p:'',q:'',cid:null,view:null,fg:0,t:null};
+const log=m=>{D.log.push({t:new Date().toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short'}),u:S.u?S.u.id:'-',m});save()};
+const T=(m,bad)=>{const t=$('#toast');t.textContent=m;t.className='show'+(bad?' bad':'');clearTimeout(T.h);T.h=setTimeout(()=>t.className='',2800)};
+const nid=(p,a)=>p+(Math.max(100,...a.map(x=>+x.id.slice(1)))+1);
+const G=t=>D.sc.slice().sort((a,b)=>b[0]-a[0]).find(x=>t>=x[0])||['','F',0];
+const M=(s,c)=>D.m[s+'|'+c],T2=m=>m?m.i+m.e:null;
+const rows=(sid,pub)=>{const st=D.s.find(x=>x.id==sid);return D.c.filter(c=>c.sem<=st.sem&&(!pub||c.lk)).map(c=>{const m=M(sid,c.id),t=T2(m);return{c,m,t,g:t==null?null:G(t)}}).filter(r=>r.t!=null)};
+const gpa=r=>{const cr=r.reduce((a,x)=>a+x.c.cr,0);return cr?(r.reduce((a,x)=>a+x.c.cr*x.g[2],0)/cr).toFixed(2):'–'};
+const st=c=>{const a=D.s.filter(s=>s.sem>=c.sem).map(s=>({s,t:T2(M(s.id,c.id))})).filter(x=>x.t!=null),n=a.length;a.sort((x,y)=>y.t-x.t);
+return{n,avg:n?(a.reduce((x,y)=>x+y.t,0)/n).toFixed(1):'–',pass:n?Math.round(a.filter(x=>G(x.t)[1]!='F').length/n*100)+'%':'–',top:n?E(a[0].s.name)+' ('+a[0].t+')':'–'}};
+const fn=id=>(D.f.find(f=>f.id==id)||{name:'Unassigned'}).name;
+const fo=v=>'<option value="">Unassigned</option>'+D.f.map(f=>`<option value="${f.id}" ${f.id==v?'selected':''}>${E(f.name)}</option>`).join('');
+const tag=l=>l?'<span class="tag ok">Locked</span>':'<span class="tag warn">Open</span>';
+const tbl=(h,r)=>`<div class="tw"><table><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr>${r.length?r.map(x=>`<tr>${x.map(c=>`<td>${c}</td>`).join('')}</tr>`).join(''):`<tr><td colspan="${h.length}" class="m">No records</td></tr>`}</table></div>`;
+const cards=a=>`<div class="cards">${a.map(([k,v])=>`<div class="card"><span class="m">${k}</span><b class="big">${v}</b></div>`).join('')}</div>`;
+const cstat=()=>tbl(['Course','Faculty','Sem','Entered','Average','Pass %','Topper','Status'],D.c.map(c=>{const s=st(c);return[E(c.name),E(fn(c.fid)),c.sem,s.n,s.avg,s.pass,s.top,tag(c.lk)]}));
+const rep=(sid,pub)=>{const s=D.s.find(x=>x.id==sid),all=rows(sid,pub),sems=[...new Set(all.map(r=>r.c.sem))].sort();
+return `<div class="card" id="rep"><div class="rh"><div><b>${E(s.name)}</b><div class="m">${E(s.roll)} · ${s.dept} · Semester ${s.sem}</div><div class="m">College Grade Report – JECRC</div></div><div><span class="m">CGPA</span><b class="big">${gpa(all)}</b></div></div>${sems.map(n=>{const r=all.filter(x=>x.c.sem==n);return `<h3>Semester ${n} <span class="m">· GPA ${gpa(r)}</span></h3>${tbl(['Course','Credits','Internal','External','Total','Grade','GP'],r.map(x=>[E(x.c.name),x.c.cr,x.m.i,x.m.e,x.t,`<b class="${x.g[1]=='F'?'bad':''}">${x.g[1]}</b>`,x.g[2]]))}`}).join('')||'<p class="m">No published results yet.</p>'}</div><p class="row"><button class="b" onclick="A.print()">Download PDF report</button></p>`};
+const stuT=()=>{const q=S.q.toLowerCase();return tbl(['ID','Name','Roll no.','Dept','Sem',''],D.s.filter(s=>(s.name+s.roll+s.id).toLowerCase().includes(q)).map(s=>[s.id,E(s.name),E(s.roll),s.dept,s.sem,`<button class="b s d" onclick="A.delS('${s.id}')">Delete</button>`]))};
+const lkT=()=>{const q=S.q.toLowerCase();return tbl(['Student','Roll no.','Sem','CGPA',''],D.s.filter(s=>(s.name+s.roll+s.id).toLowerCase().includes(q)).map(s=>[E(s.name),E(s.roll),s.sem,gpa(rows(s.id,false)),`<button class="b s" onclick="A.view('${s.id}')">View report</button>`]))};
+const V={};
+V.dash=()=>`<h2>Admin dashboard</h2>${cards([['Students',D.s.length],['Faculty',D.f.length],['Courses',D.c.length],['Published',D.c.filter(c=>c.lk).length+' / '+D.c.length]])}<h3>Course performance</h3>${cstat()}<h3>Audit log</h3>${tbl(['Time','User','Action'],D.log.slice(-8).reverse().map(l=>[l.t,E(l.u),E(l.m)]))}`;
+V.students=()=>{S.t=stuT;return `<h2>Students</h2><div class="row"><input id="sn" placeholder="Name"><input id="sr" placeholder="Roll no."><select id="ss">${[1,2,3,4,5,6,7,8].map(n=>`<option>${n}</option>`).join('')}</select><button class="b" onclick="A.addS()">Add student</button></div><input class="srch" placeholder="Search by name, roll no. or ID" value="${E(S.q)}" oninput="A.q(this.value)"><div id="tb">${stuT()}</div><p class="m">New students get the default password stu123.</p>`};
+V.faculty=()=>`<h2>Faculty</h2><div class="row"><input id="fname" placeholder="Faculty name"><button class="b" onclick="A.addF()">Add faculty</button></div>${tbl(['ID','Name','Dept','Courses'],D.f.map(f=>[f.id,E(f.name),f.dept,E(D.c.filter(c=>c.fid==f.id).map(c=>c.name).join(', ')||'–')]))}<p class="m">New accounts get the default password fac123.</p>`;
+V.courses=()=>`<h2>Courses</h2><div class="row"><input id="cn" placeholder="Course name"><input id="cc" class="n" type="number" min="1" max="6" placeholder="Credits"><input id="cs" class="n" type="number" min="1" max="8" placeholder="Sem"><select id="cf">${fo()}</select><button class="b" onclick="A.addC()">Add course</button></div>${tbl(['ID','Course','Credits','Sem','Faculty','Max int / ext','Status',''],D.c.map(c=>[c.id,E(c.name),c.cr,c.sem,`<select onchange="A.assign('${c.id}',this.value)">${fo(c.fid)}</select>`,c.mi+' / '+c.me,tag(c.lk),`<button class="b s" onclick="A.lock('${c.id}')">${c.lk?'Unlock':'Lock and publish'}</button>`]))}<p class="m">Locking a course stops faculty edits and publishes its results to students.</p>`;
+V.scale=()=>`<h2>Grading scale</h2><p class="m">Total marks (out of 100) map to grades and grade points. Based on the 10-point RTU pattern.</p><div class="tw"><table><tr><th>Min marks</th><th>Grade</th><th>Grade point</th></tr>${D.sc.map((x,i)=>`<tr><td><input class="n" type="number" data-sc value="${x[0]}" ${i==D.sc.length-1?'disabled':''}></td><td><b>${x[1]}</b></td><td><input class="n" type="number" data-sc value="${x[2]}"></td></tr>`).join('')}</table></div><p><button class="b" onclick="A.saveSc()">Save scale</button></p>`;
+V.reports=()=>{if(S.view)return `<p><button class="b s" onclick="A.back()">← Back to reports</button></p><h2>Mark sheet</h2>`+rep(S.view,false);S.t=lkT;return `<h2>Reports</h2><h3>Course-wise performance</h3>${cstat()}<h3>Student lookup</h3><input class="srch" placeholder="Search by name, roll no. or ID" value="${E(S.q)}" oninput="A.q(this.value)"><div id="tb">${lkT()}</div>`};
+V.marks=()=>{const cs=D.c.filter(c=>c.fid==S.u.id);if(!cs.length)return '<h2>Marks entry</h2><p class="m">No courses are assigned to you yet.</p>';
+const c=cs.find(x=>x.id==S.cid)||cs[0];S.cid=c.id;const s2=st(c);
+return `<h2>Marks entry</h2><div class="row"><select onchange="A.cour(this.value)">${cs.map(x=>`<option value="${x.id}" ${x.id==c.id?'selected':''}>${E(x.name)} (Sem ${x.sem})</option>`).join('')}</select>${tag(c.lk)}</div>${c.lk?'<p class="note">Marks are locked by the Admin and can no longer be edited.</p>':''}<div class="tw"><table><tr><th>Student</th><th>Roll no.</th><th>Internal /${c.mi}</th><th>External /${c.me}</th><th>Total</th><th>Grade</th></tr>${D.s.filter(s=>s.sem>=c.sem).map(s=>{const m=M(s.id,c.id)||{},t=T2(M(s.id,c.id)),d=c.lk?'disabled':'';return `<tr><td>${E(s.name)}</td><td>${E(s.roll)}</td><td><input class="n" type="number" min="0" max="${c.mi}" data-s="${s.id}" data-k="i" value="${m.i??''}" ${d}></td><td><input class="n" type="number" min="0" max="${c.me}" data-s="${s.id}" data-k="e" value="${m.e??''}" ${d}></td><td>${t??'–'}</td><td>${t==null?'–':G(t)[1]}</td></tr>`}).join('')}</table></div>${c.lk?'':'<p><button class="b" onclick="A.saveM()">Save marks</button></p>'}<h3>Class summary</h3>${cards([['Marks entered',s2.n],['Average',s2.avg],['Pass %',s2.pass],['Topper',s2.top]])}`};
+V.results=()=>{const s=D.s.find(x=>x.id==S.u.id),p=D.c.filter(c=>!c.lk&&c.sem<=s.sem).length;return `<h2>My results</h2>${p?`<p class="note">${p} course result(s) will appear once the Admin locks and publishes them.</p>`:''}${rep(s.id,true)}`};
+const NAV={admin:[['dash','Dashboard'],['students','Students'],['faculty','Faculty'],['courses','Courses'],['scale','Grading scale'],['reports','Reports']],faculty:[['marks','Marks entry']],student:[['results','My results']]};
+const DEMO={admin:['admin','admin123'],faculty:['F101','fac123'],student:['S101','stu123']};
+const loginV=()=>`<div class="lg"><div class="lc"><div class="br">🎓 CGRMS</div><h1>College Grade Report Management System</h1><p class="m">Sign in to continue</p><div class="tabs">${['admin','faculty','student'].map(r=>`<button class="${S.r==r?'on':''}" onclick="A.role('${r}')">${r}</button>`).join('')}</div>${S.fg?`<label>User ID<input id="rid" value="${DEMO[S.r][0]}"></label><label>New password<input id="rp" type="password" placeholder="At least 6 characters"></label><button class="b" onclick="A.reset()">Reset password</button><a href="#" onclick="return A.fgt(0)">Back to sign in</a>`:`<label>${S.r=='admin'?'Username':S.r+' ID'}<input id="uid" value="${DEMO[S.r][0]}"></label><label>Password<input id="pw" type="password" value="${DEMO[S.r][1]}"></label><button class="b" onclick="A.login()">Sign in</button><a href="#" onclick="return A.fgt(1)">Forgot password?</a>`}<p class="m">Demo accounts are pre-filled. Data is saved in this browser only.</p></div></div>`;
+const shell=()=>`<div class="app"><header class="hd"><span class="br">🎓 CGRMS</span><span class="sp"></span><span class="m">${E(S.u.name)} · ${S.u.role}</span><button class="b s" onclick="A.out()">Sign out</button></header><nav>${NAV[S.u.role].map(([k,l])=>`<button class="${S.p==k?'on':''}" onclick="A.go('${k}')">${l}</button>`).join('')}</nav><main>${V[S.p]()}</main></div>`;
+const R=()=>{$('#app').innerHTML=S.u?shell():loginV()};
+const A={
+role(r){S.r=r;S.fg=0;R()},fgt(v){S.fg=v;R();return false},
+login(){const id=$('#uid').value.trim(),p=$('#pw').value,r=S.r,u=r=='admin'?(id=='admin'?{name:'Administrator'}:null):(r=='faculty'?D.f:D.s).find(x=>x.id==id);
+if(!u||D.pw[id]!=p)return T('Invalid ID or password',1);S.u={role:r,id,name:u.name};S.p={admin:'dash',faculty:'marks',student:'results'}[r];S.q='';S.view=null;log('Signed in');R()},
+reset(){const id=$('#rid').value.trim(),p=$('#rp').value;if(!(id in D.pw))return T('Unknown user ID',1);if(p.length<6)return T('Use at least 6 characters',1);D.pw[id]=p;save();S.fg=0;R();T('Password updated. Please sign in.')},
+out(){S.u=null;R()},go(p){S.p=p;S.q='';S.view=null;R()},q(v){S.q=v;$('#tb').innerHTML=S.t()},
+view(id){S.view=id;R()},back(){S.view=null;R()},cour(v){S.cid=v;R()},print(){try{window.print()}catch(e){T('Printing is not available here',1)}},
+addS(){const n=$('#sn').value.trim(),r=$('#sr').value.trim();if(!n||!r)return T('Enter name and roll number',1);if(D.s.some(s=>s.roll==r))return T('Roll number already exists',1);const id=nid('S',D.s);D.s.push({id,name:n,roll:r,dept:'CSE (AI)',sem:+$('#ss').value});D.pw[id]='stu123';log('Student added: '+n);T('Student added');R()},
+delS(id){const s=D.s.find(x=>x.id==id);D.s=D.s.filter(x=>x.id!=id);Object.keys(D.m).filter(k=>k.startsWith(id+'|')).forEach(k=>delete D.m[k]);delete D.pw[id];log('Student removed: '+s.name);T('Student removed');R()},
+addF(){const n=$('#fname').value.trim();if(!n)return T('Enter faculty name',1);const id=nid('F',D.f);D.f.push({id,name:n,dept:'CSE (AI)'});D.pw[id]='fac123';log('Faculty added: '+n);T('Faculty added');R()},
+addC(){const n=$('#cn').value.trim(),cr=+$('#cc').value,sem=+$('#cs').value;if(!n||!(cr>=1&&cr<=6)||!(sem>=1&&sem<=8))return T('Enter course name, credits (1-6) and semester (1-8)',1);D.c.push({id:nid('C',D.c),name:n,cr,fid:$('#cf').value,sem,lk:0,mi:40,me:60});log('Course added: '+n);T('Course added');R()},
+assign(id,f){const c=D.c.find(x=>x.id==id);c.fid=f;log('Assigned '+(f||'nobody')+' to '+c.name);T('Faculty assigned')},
+lock(id){const c=D.c.find(x=>x.id==id);c.lk=c.lk?0:1;log((c.lk?'Locked and published ':'Unlocked ')+c.name);T(c.lk?'Marks locked and results published':'Marks unlocked');R()},
+saveSc(){const a=[...document.querySelectorAll('[data-sc]')],r=D.sc.map((x,i)=>[+a[2*i].value,x[1],+a[2*i+1].value]);if(r.some((x,i)=>isNaN(x[0])||isNaN(x[2])||x[0]<0||x[0]>100||x[2]<0||x[2]>10||(i&&x[0]>=r[i-1][0])))return T('Minimum marks must descend, grade points must be 0 to 10',1);r[r.length-1][0]=0;D.sc=r;log('Grading scale updated');T('Grading scale saved');R()},
+saveM(){const c=D.c.find(x=>x.id==S.cid);if(c.lk)return T('Marks are locked',1);const by={},out={};let bad=0;
+document.querySelectorAll('input.n').forEach(el=>{el.classList.remove('err');(by[el.dataset.s]=by[el.dataset.s]||{})[el.dataset.k]=el});
+for(const s in by){const a=by[s].i,b=by[s].e;if(a.value===''&&b.value==='')continue;const i=+a.value,e=+b.value;
+if(a.value===''||b.value===''||!Number.isInteger(i)||!Number.isInteger(e)||i<0||e<0||i>c.mi||e>c.me){bad++;a.classList.add('err');b.classList.add('err')}else out[s]={i,e}}
+if(bad)return T(bad+' row(s) invalid: enter whole numbers within the maximum',1);
+for(const s in by)delete D.m[s+'|'+c.id];for(const s in out)D.m[s+'|'+c.id]=out[s];
+log('Marks saved for '+c.name+' ('+Object.keys(out).length+' students)');T('Marks saved');R()}
+};
+R();
+</script></body></html>
