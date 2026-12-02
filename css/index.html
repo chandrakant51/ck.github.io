@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>College Grade Report Management System</title>
+<style>
+:root{
+  --navy:#173b70; --blue:#285ea8; --light:#f4f7fb; --border:#dbe3ef;
+  --text:#1e293b; --muted:#64748b; --green:#16834b; --red:#c0392b;
+  --orange:#c46a00; --white:#fff; --shadow:0 8px 24px rgba(15,35,70,.08);
+}
+*{box-sizing:border-box} body{margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;background:var(--light);color:var(--text)}
+button,input,select{font:inherit} button{cursor:pointer}
+.hidden{display:none!important}.app{min-height:100vh}.topbar{height:64px;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 22px;position:sticky;top:0;z-index:20}
+.brand{font-weight:800;font-size:18px}.brand small{display:block;font-size:11px;font-weight:500;opacity:.75}
+.userbox{display:flex;align-items:center;gap:10px}.avatar{width:36px;height:36px;border-radius:50%;background:#fff;color:var(--navy);display:grid;place-items:center;font-weight:800}
+.layout{display:flex;min-height:calc(100vh - 64px)}.sidebar{width:235px;background:#fff;border-right:1px solid var(--border);padding:18px 12px;position:sticky;top:64px;height:calc(100vh - 64px);overflow:auto}
+.nav-title{font-size:11px;color:var(--muted);font-weight:800;text-transform:uppercase;margin:12px 10px 6px}
+.navbtn{width:100%;text-align:left;border:0;background:transparent;padding:11px 12px;border-radius:8px;color:#334155;margin:2px 0}
+.navbtn:hover,.navbtn.active{background:#eaf1fb;color:var(--navy);font-weight:700}.main{flex:1;padding:24px;max-width:1500px;margin:auto;width:100%}
+.page-title{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;margin-bottom:20px}.page-title h1{margin:0 0 5px;font-size:27px}.muted{color:var(--muted);font-size:14px}
+.grid{display:grid;gap:16px}.stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:18px}.card{background:#fff;border:1px solid var(--border);border-radius:12px;box-shadow:var(--shadow);padding:18px}.stat{display:flex;justify-content:space-between;align-items:center}.stat strong{font-size:28px}.stat .icon{width:42px;height:42px;border-radius:10px;background:#eaf1fb;display:grid;place-items:center;color:var(--navy)}
+.two{grid-template-columns:1.4fr 1fr}.three{grid-template-columns:repeat(3,1fr)}
+.tablewrap{overflow:auto}.table{width:100%;border-collapse:collapse;min-width:650px}.table th,.table td{padding:11px 10px;border-bottom:1px solid var(--border);text-align:left;font-size:14px}.table th{background:#f8fafc;color:#475569;font-size:12px;text-transform:uppercase}.table tr:hover td{background:#fbfdff}
+.btn{border:0;border-radius:8px;padding:9px 13px;font-weight:700}.primary{background:var(--blue);color:#fff}.secondary{background:#eef2f7;color:#334155}.danger{background:#feeceb;color:#a93226}.success{background:#e7f6ee;color:#116b3d}.warning{background:#fff2df;color:#985300}.btn.sm{padding:6px 9px;font-size:12px}
+.actions{display:flex;gap:8px;flex-wrap:wrap}.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}.input,.select{border:1px solid #cbd5e1;background:#fff;border-radius:8px;padding:9px 11px;outline:none;width:100%}.input:focus,.select:focus{border-color:var(--blue);box-shadow:0 0 0 3px #dce9fb}
+.field{margin-bottom:13px}.field label{display:block;font-size:13px;font-weight:700;margin-bottom:6px;color:#475569}
+.formgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}.formgrid .full{grid-column:1/-1}
+.badge{display:inline-flex;padding:4px 8px;border-radius:99px;font-size:11px;font-weight:800}.badge.green{background:#e7f6ee;color:#116b3d}.badge.red{background:#feeceb;color:#a93226}.badge.blue{background:#eaf1fb;color:#1f4f91}.badge.orange{background:#fff2df;color:#985300}
+.progress{height:8px;background:#e8edf4;border-radius:99px;overflow:hidden}.progress span{display:block;height:100%;background:var(--blue)}
+.notice{padding:12px 14px;border-radius:9px;background:#eef6ff;border-left:4px solid var(--blue);font-size:14px}.error{background:#fff0ef;border-left-color:var(--red)}.successbox{background:#eefaf3;border-left-color:var(--green)}
+.empty{text-align:center;padding:35px;color:var(--muted)}
+.login{min-height:100vh;background:linear-gradient(135deg,#102f5b,#2b64a9);display:grid;place-items:center;padding:20px}.login-card{width:min(430px,100%);background:#fff;border-radius:16px;box-shadow:0 20px 50px rgba(0,0,0,.2);padding:30px}.login-logo{width:54px;height:54px;border-radius:14px;background:#eaf1fb;color:var(--navy);display:grid;place-items:center;font-size:26px;font-weight:900;margin-bottom:15px}.login h1{margin:0 0 6px}.demo{margin-top:16px;padding:12px;background:#f8fafc;border:1px dashed #cbd5e1;border-radius:9px;font-size:12px}.demo button{background:none;border:0;color:var(--blue);font-weight:700;padding:0}
+.modal{position:fixed;inset:0;background:rgba(15,23,42,.5);display:grid;place-items:center;padding:18px;z-index:50}.modal-card{width:min(620px,100%);max-height:90vh;overflow:auto;background:#fff;border-radius:14px;padding:20px}.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}.modal-head h2{margin:0}.close{border:0;background:#eef2f7;border-radius:8px;padding:7px 10px}
+.report{background:#fff;border:1px solid var(--border);padding:28px;border-radius:12px}.report-head{text-align:center;border-bottom:2px solid var(--navy);padding-bottom:15px;margin-bottom:20px}.report-head h2{margin:0;color:var(--navy)}.report-meta{display:grid;grid-template-columns:repeat(2,1fr);gap:7px;font-size:14px;margin-bottom:18px}.report table{width:100%;border-collapse:collapse}.report th,.report td{border:1px solid #cbd5e1;padding:9px}.report th{background:#f1f5f9}.summary{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}.summary div{padding:13px;border:1px solid var(--border);border-radius:8px;text-align:center}.summary strong{display:block;font-size:21px;color:var(--navy)}
+.toast{position:fixed;right:18px;bottom:18px;background:#172033;color:#fff;padding:12px 16px;border-radius:9px;box-shadow:var(--shadow);z-index:100}
+.footer-note{font-size:12px;color:var(--muted);margin-top:22px}
+@media(max-width:1000px){.stats{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}.sidebar{width:205px}}
+@media(max-width:720px){.topbar{padding:0 13px}.brand{font-size:15px}.sidebar{display:none}.main{padding:16px}.stats,.three,.formgrid,.summary{grid-template-columns:1fr}.page-title{flex-direction:column}.userbox .role{display:none}.table{min-width:600px}}
+@media print{.topbar,.sidebar,.page-title,.no-print{display:none!important}.layout{display:block}.main{padding:0}.report{border:0;box-shadow:none}}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<div id="modal" class="modal hidden"></div>
+<div id="toast" class="toast hidden"></div>
+
+<script>
+const STORAGE='cgrms_demo_v1';
+const initial={
+ users:[
+  {id:'A001',name:'System Administrator',username:'admin',password:'admin123',role:'Admin',active:true},
+  {id:'F001',name:'Dr. Mohini Thakur',username:'faculty',password:'faculty123',role:'Faculty',active:true},
+  {id:'S001',name:'Chandrakant Sharma',username:'student',password:'student123',role:'Student',active:true}
+ ],
+ students:[
+  {id:'S001',name:'Chandrakant Sharma',roll:'25EJCCA084',enrol:'EJCCA25S001',department:'Computer Applications',semester:5,email:'chandrakant@example.com'},
+  {id:'S002',name:'Bhavishya Dubey',roll:'25EJCCA001',enrol:'EJCCA25S002',department:'Computer Applications',semester:5,email:'bhavishya@example.com'},
+  {id:'S003',name:'Dev Katara',roll:'25EJCCA002',enrol:'EJCCA25S003',department:'Computer Applications',semester:5,email:'dev@example.com'}
+ ],
+ faculty:[
+  {id:'F001',name:'Dr. Mohini Thakur',department:'Computer Applications',email:'mohini@example.com'}
+ ],
+ courses:[
+  {id:'C101',name:'Data Structures & Algorithms',credits:4,faculty:'F001'},
+  {id:'C102',name:'Software Engineering',credits:4,faculty:'F001'},
+  {id:'C103',name:'Digital Electronics',credits:3,faculty:'F001'},
+  {id:'C104',name:'Object Oriented Programming',credits:4,faculty:'F001'}
+ ],
+ marks:[
+  {student:'S001',course:'C101',semester:5,internal:28,external:62,locked:true},
+  {student:'S001',course:'C102',semester:5,internal:25,external:58,locked:true},
+  {student:'S001',course:'C103',semester:5,internal:24,external:55,locked:false},
+  {student:'S001',course:'C104',semester:5,internal:27,external:64,locked:false},
+  {student:'S002',course:'C101',semester:5,internal:26,external:61,locked:true},
+  {student:'S002',course:'C102',semester:5,internal:23,external:51,locked:true},
+  {student:'S003',course:'C101',semester:5,internal:29,external:67,locked:true}
+ ],
+ grading:[
+  {min:90,grade:'O',point:10},{min:80,grade:'A+',point:9},{min:70,grade:'A',point:8},
+  {min:60,grade:'B+',point:7},{min:50,grade:'B',point:6},{min:40,grade:'C',point:5},{min:0,grade:'F',point:0}
+ ],
+ settings:{college:'JECRC Foundation',title:'College Grade Report Management System'}
+};
+let db=JSON.parse(localStorage.getItem(STORAGE)||'null')||structuredClone(initial);
+let session=null,currentPage='dashboard';
+
+function save(){localStorage.setItem(STORAGE,JSON.stringify(db))}
+function esc(v){return String(v??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]))}
+function user(){return session?db.users.find(x=>x.id===session.id):null}
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.remove('hidden');setTimeout(()=>t.classList.add('hidden'),2400)}
+function gradeFor(total){return db.grading.slice().sort((a,b)=>b.min-a.min).find(g=>total>=g.min)||db.grading[db.grading.length-1]}
+function course(id){return db.courses.find(c=>c.id===id)}
+function student(id){return db.students.find(s=>s.id===id)}
+function marksForStudent(id,sem){return db.marks.filter(m=>m.student===id&&(sem==null||Number(m.semester)===Number(sem)))}
+function calc(id,sem){
+ let rows=marksForStudent(id,sem), points=0, credits=0;
+ const items=rows.map(m=>{const c=course(m.course), total=Number(m.internal)+Number(m.external), g=gradeFor(total);points+=g.point*(c?.credits||0);credits+=c?.credits||0;return {...m,total,g,c}});
+ return {items,gpa:credits?(points/credits):0,credits};
+}
+function cgpa(id){const semesters=[...new Set(db.marks.filter(m=>m.student===id).map(m=>m.semester))];let p=0,c=0;semesters.forEach(s=>{const x=calc(id,s);p+=x.gpa*x.credits;c+=x.credits});return c?p/c:0}
+function pageTitle(title,sub,actions=''){return `<div class="page-title"><div><h1>${title}</h1><div class="muted">${sub}</div></div><div class="actions">${actions}</div></div>`}
+function stat(title,value,icon){return `<div class="card stat"><div><div class="muted">${title}</div><strong>${value}</strong></div><div class="icon">${icon}</div></div>`}
+function nav(items){
+ return `<aside class="sidebar">
+ <div class="nav-title">Workspace</div>
+ ${items.map(x=>`<button class="navbtn ${currentPage===x.id?'active':''}" onclick="go('${x.id}')">${x.icon} &nbsp; ${x.label}</button>`).join('')}
+ <div class="nav-title">Account</div>
+ <button class="navbtn" onclick="logout()">↪ &nbsp; Logout</button>
+ </aside>`
+}
+function shell(content){
+ const u=user();
+ let items=[];
+ if(u.role==='Admin') items=[
+  {id:'dashboard',label:'Dashboard',icon:'▦'},{id:'students',label:'Students',icon:'👥'},
+  {id:'courses',label:'Courses / Subjects',icon:'▤'},{id:'faculty',label:'Faculty',icon:'🎓'},
+  {id:'grading',label:'Grading Rules',icon:'⚙'},{id:'assignments',label:'Faculty Assignments',icon:'↗'},
+  {id:'reports',label:'Reports & Export',icon:'▥'},{id:'audit',label:'Audit Log',icon:'◷'}
+ ];
+ if(u.role==='Faculty') items=[
+  {id:'dashboard',label:'Dashboard',icon:'▦'},{id:'marks',label:'Enter / Update Marks',icon:'✎'},
+  {id:'classreports',label:'Class Performance',icon:'▥'}
+ ];
+ if(u.role==='Student') items=[
+  {id:'dashboard',label:'Dashboard',icon:'▦'},{id:'myreport',label:'My Grade Report',icon:'▤'}
+ ];
+ return `<div class="app"><header class="topbar"><div class="brand">${esc(db.settings.college)}<small>${esc(db.settings.title)}</small></div>
+ <div class="userbox"><div><b>${esc(u.name)}</b><div class="muted role" style="color:#dbeafe">${u.role}</div></div><div class="avatar">${esc(u.name.charAt(0))}</div></div></header>
+ <div class="layout">${nav(items)}<main class="main">${content}<div class="footer-note">Academic project demo • Data is stored locally in this browser. Real deployment requires authenticated server + database.</div></main></div></div>`
+}
+function login(){
+ document.getElementById('root').innerHTML=`<div class="login"><div class="login-card">
+ <div class="login-logo">CG</div><h1>${esc(db.settings.title)}</h1><p class="muted">Secure role-based academic grade management</p>
+ <div id="loginMsg"></div><form onsubmit="doLogin(event)">
+ <div class="field"><label>Role</label><select id="loginRole" class="select"><option>Admin</option><option>Faculty</option><option>Student</option></select></div>
+ <div class="field"><label>Username / ID</label><input id="loginUser" class="input" required placeholder="Enter username"></div>
+ <div class="field"><label>Password</label><input id="loginPass" type="password" class="input" required placeholder="Enter password"></div>
+ <button class="btn primary" style="width:100%">Sign in</button></form>
+ <div class="demo"><b>Demo accounts</b><br>Admin: admin / admin123<br>Faculty: faculty / faculty123<br>Student: student / student123<br><button type="button" onclick="fillDemo()">Use selected role credentials</button></div>
+ </div></div>`
+}
+function fillDemo(){const r=document.getElementById('loginRole').value;const d={Admin:['admin','admin123'],Faculty:['faculty','faculty123'],Student:['student','student123']}[r];document.getElementById('loginUser').value=d[0];document.getElementById('loginPass').value=d[1]}
+function doLogin(e){e.preventDefault();const role=document.getElementById('loginRole').value,u=document.getElementById('loginUser').value.trim(),p=document.getElementById('loginPass').value;
+ const found=db.users.find(x=>(x.username===u||x.id===u)&&x.password===p&&x.role===role&&x.active);
+ if(!found){document.getElementById('loginMsg').innerHTML='<div class="notice error" style="margin-bottom:13px">Invalid credentials or inactive account.</div>';return}
+ session=found;currentPage='dashboard';render()
+}
+function logout(){session=null;login()}
+function go(p){currentPage=p;render()}
+function render(){if(!session)return login();let c='';if(session.role==='Admin')c=renderAdmin();else if(session.role==='Faculty')c=renderFaculty();else c=renderStudent();document.getElementById('root').innerHTML=shell(c)}
+function renderAdmin(){
+ switch(currentPage){
+ case 'students':return adminStudents();case 'courses':return adminCourses();case 'faculty':return adminFaculty();
+ case 'grading':return adminGrading();case 'assignments':return adminAssignments();case 'reports':return reportsPage(true);case 'audit':return auditPage();default:return adminDashboard()
+ }}
+function adminDashboard(){
+ const locked=db.marks.filter(x=>x.locked).length, total=db.marks.length;
+ return pageTitle('Admin Dashboard','Manage master data, grading policy, reports and system access.',
+ `<button class="btn primary" onclick="go('students')">+ Add Student</button><button class="btn secondary" onclick="go('reports')">View Reports</button>`)
+ +`<div class="grid stats">${stat('Students',db.students.length,'👥')}${stat('Courses',db.courses.length,'📚')}${stat('Faculty',db.faculty.length,'🎓')}${stat('Locked Mark Records',locked,'🔒')}</div>
+ <div class="grid two"><div class="card"><h3>System Coverage</h3><p class="muted">The dashboard maps directly to the SRS functions: user management, master data, grading rules, marks locking and report generation.</p>
+ <div class="notice successbox">Role-based access is enabled. Students cannot edit marks or access other students' records.</div>
+ <div style="margin-top:18px"><div style="display:flex;justify-content:space-between"><span>Marks locked</span><b>${total?Math.round(locked/total*100):0}%</b></div><div class="progress" style="margin-top:7px"><span style="width:${total?locked/total*100:0}%"></span></div></div></div>
+ <div class="card"><h3>Quick Actions</h3><div class="actions">${[['students','Manage Students'],['courses','Manage Courses'],['faculty','Manage Faculty'],['grading','Configure Grading'],['assignments','Assign Faculty'],['reports','Generate Reports']].map(a=>`<button class="btn secondary" onclick="go('${a[0]}')">${a[1]}</button>`).join('')}</div></div></div>`
+}
+function adminStudents(){
+ return pageTitle('Student Management','Add, update, delete and search student master records.','<button class="btn primary" onclick="openStudent()">+ Add Student</button>')
+ +`<div class="card"><div class="toolbar"><input class="input" style="max-width:420px" placeholder="Search name, roll no or enrollment ID" oninput="filterTable('studentTable',this.value)"><span class="muted">${db.students.length} records</span></div>
+ <div class="tablewrap"><table class="table" id="studentTable"><thead><tr><th>Name</th><th>Roll No.</th><th>Enrollment</th><th>Department</th><th>Semester</th><th>Actions</th></tr></thead><tbody>${db.students.map(s=>`<tr><td><b>${esc(s.name)}</b><br><span class="muted">${esc(s.email)}</span></td><td>${esc(s.roll)}</td><td>${esc(s.enrol)}</td><td>${esc(s.department)}</td><td>${s.semester}</td><td><div class="actions"><button class="btn sm secondary" onclick="openStudent('${s.id}')">Edit</button><button class="btn sm danger" onclick="deleteStudent('${s.id}')">Delete</button></div></td></tr>`).join('')}</tbody></table></div></div>`
+}
+function adminCourses(){
+ return pageTitle('Courses / Subjects','Manage subjects and their credit points.','<button class="btn primary" onclick="openCourse()">+ Add Course</button>')
+ +`<div class="card"><div class="tablewrap"><table class="table"><thead><tr><th>Code</th><th>Subject</th><th>Credits</th><th>Assigned Faculty</th><th>Actions</th></tr></thead><tbody>${db.courses.map(c=>`<tr><td><b>${esc(c.id)}</b></td><td>${esc(c.name)}</td><td>${c.credits}</td><td>${esc(db.faculty.find(f=>f.id===c.faculty)?.name||'Unassigned')}</td><td><div class="actions"><button class="btn sm secondary" onclick="openCourse('${c.id}')">Edit</button><button class="btn sm danger" onclick="deleteCourse('${c.id}')">Delete</button></div></td></tr>`).join('')}</tbody></table></div></div>`
+}
+function adminFaculty(){
+ return pageTitle('Faculty Management','Create, update and deactivate faculty accounts.','<button class="btn primary" onclick="openFaculty()">+ Add Faculty</button>')
+ +`<div class="card"><div class="tablewrap"><table class="table"><thead><tr><th>Name</th><th>Department</th><th>Email</th><th>Account</th><th>Actions</th></tr></thead><tbody>${db.faculty.map(f=>{const u=db.users.find(x=>x.id===f.id);return `<tr><td><b>${esc(f.name)}</b></td><td>${esc(f.department)}</td><td>${esc(f.email)}</td><td>${u?.active?'<span class="badge green">Active</span>':'<span class="badge red">Inactive</span>'}</td><td><div class="actions"><button class="btn sm secondary" onclick="openFaculty('${f.id}')">Edit</button><button class="btn sm warning" onclick="toggleFaculty('${f.id}')">${u?.active?'Deactivate':'Activate'}</button></div></td></tr>`}).join('')}</tbody></table></div></div>`
+}
+function adminGrading(){
+ return pageTitle('Grading Rules','Configure marks-to-grade-point mapping used for automatic calculation.','<button class="btn primary" onclick="openGrade()">+ Add Rule</button>')
+ +`<div class="notice">The SRS provides this scale as an illustrative sample; it must be replaced by the institution’s official policy before production use.</div><div class="card" style="margin-top:16px"><div class="tablewrap"><table class="table"><thead><tr><th>Minimum %</th><th>Grade</th><th>Grade Point</th><th>Actions</th></tr></thead><tbody>${db.grading.slice().sort((a,b)=>b.min-a.min).map((g,i)=>`<tr><td>${g.min}%</td><td><b>${esc(g.grade)}</b></td><td>${g.point}</td><td><button class="btn sm secondary" onclick="openGrade(${db.grading.indexOf(g)})">Edit</button></td></tr>`).join('')}</tbody></table></div></div>`
+}
+function adminAssignments(){
+ return pageTitle('Faculty Assignments','Assign faculty members to courses/subjects.','')
+ +`<div class="card"><div class="tablewrap"><table class="table"><thead><tr><th>Course</th><th>Credits</th><th>Faculty</th><th>Change Assignment</th></tr></thead><tbody>${db.courses.map(c=>`<tr><td><b>${esc(c.id)}</b> — ${esc(c.name)}</td><td>${c.credits}</td><td>${esc(db.faculty.find(f=>f.id===c.faculty)?.name||'Unassigned')}</td><td><select class="select" onchange="assignFaculty('${c.id}',this.value)"><option value="">Unassigned</option>${db.faculty.map(f=>`<option value="${f.id}" ${c.faculty===f.id?'selected':''}>${esc(f.name)}</option>`).join('')}</select></td></tr>`).join('')}</tbody></table></div></div>`
+}
+function auditPage(){
+ return pageTitle('Audit Log','Marks-entry actions should be logged with timestamp and faculty ID.')
+ +`<div class="card"><div class="notice">Demo audit view. In production, logs must be stored server-side and protected from client-side modification.</div><div class="tablewrap" style="margin-top:14px"><table class="table"><thead><tr><th>Time</th><th>Faculty</th><th>Action</th><th>Details</th></tr></thead><tbody>${(JSON.parse(localStorage.getItem('cgrms_audit')||'[]')).reverse().map(a=>`<tr><td>${esc(a.time)}</td><td>${esc(a.faculty)}</td><td>${esc(a.action)}</td><td>${esc(a.details)}</td></tr>`).join('')||'<tr><td colspan="4" class="empty">No audit events yet.</td></tr>'}</tbody></table></div></div>`
+}
+function addAudit(action,details){let a=JSON.parse(localStorage.getItem('cgrms_audit')||'[]');a.push({time:new Date().toLocaleString(),faculty:user()?.id||'SYSTEM',action,details});localStorage.setItem('cgrms_audit',JSON.stringify(a))}
+function renderFaculty(){
+ switch(currentPage){case 'marks':return marksPage();case 'classreports':return classReportPage();default:return facultyDashboard()}
+}
+function facultyDashboard(){
+ const mine=db.courses.filter(c=>c.faculty===session.id), assigned=mine.length, pending=db.marks.filter(m=>mine.some(c=>c.id===m.course)&&!m.locked).length;
+ return pageTitle('Faculty Dashboard','Enter marks for assigned courses and review class performance.')
+ +`<div class="grid stats">${stat('Assigned Courses',assigned,'📚')}${stat('Pending / Editable Marks',pending,'✎')}${stat('Students',db.students.length,'👥')}${stat('Published Records',db.marks.filter(m=>m.locked).length,'✓')}</div>
+ <div class="grid two"><div class="card"><h3>Assigned Courses</h3><div class="tablewrap"><table class="table"><thead><tr><th>Course</th><th>Credits</th><th>Action</th></tr></thead><tbody>${mine.map(c=>`<tr><td><b>${esc(c.id)}</b> ${esc(c.name)}</td><td>${c.credits}</td><td><button class="btn sm primary" onclick="go('marks')">Enter Marks</button></td></tr>`).join('')||'<tr><td colspan="3" class="empty">No courses assigned.</td></tr>'}</tbody></table></div></div>
+ <div class="card"><h3>Marks Workflow</h3><p class="muted">Select course and semester → enter internal/external marks → validate → calculate total and grade → save. Admin can lock published results.</p><div class="notice">Maximum marks in this demo: Internal 30 + External 70 = 100.</div></div></div>`
+}
+function marksPage(){
+ const mine=db.courses.filter(c=>c.faculty===session.id);let cid=window.markCourse||mine[0]?.id;let sem=window.markSem||5;
+ return pageTitle('Enter / Update Marks','Faculty can edit marks before the record is locked.',
+ `<select class="select" style="width:260px" onchange="window.markCourse=this.value;render()">${mine.map(c=>`<option value="${c.id}" ${c.id===cid?'selected':''}>${esc(c.id)} — ${esc(c.name)}</option>`).join('')}</select>
+ <select class="select" style="width:120px" onchange="window.markSem=this.value;render()"><option ${sem==5?'selected':''}>5</option><option ${sem==4?'selected':''}>4</option><option ${sem==3?'selected':''}>3</option><option ${sem==2?'selected':''}>2</option><option ${sem==1?'selected':''}>1</option></select>`)
+ +`<div class="card"><div class="notice">Validation: Internal must be 0–30 and External must be 0–70. Locked records cannot be changed.</div><div class="tablewrap" style="margin-top:15px"><table class="table"><thead><tr><th>Student</th><th>Roll</th><th>Internal / 30</th><th>External / 70</th><th>Total</th><th>Grade</th><th>Status</th><th>Save</th></tr></thead><tbody>${db.students.map(s=>{let m=db.marks.find(x=>x.student===s.id&&x.course===cid&&Number(x.semester)===Number(sem))||{student:s.id,course:cid,semester:sem,internal:'',external:'',locked:false};let total=(m.internal!==''&&m.external!=='')?Number(m.internal)+Number(m.external):'-';let g=total==='-'?'-':gradeFor(total);return `<tr><td><b>${esc(s.name)}</b></td><td>${esc(s.roll)}</td><td><input class="input" id="i_${s.id}" type="number" min="0" max="30" value="${m.internal}" ${m.locked?'disabled':''}></td><td><input class="input" id="e_${s.id}" type="number" min="0" max="70" value="${m.external}" ${m.locked?'disabled':''}></td><td>${total}</td><td>${g==='-'?'-':g.grade+' ('+g.point+')'}</td><td>${m.locked?'<span class="badge green">Locked</span>':'<span class="badge orange">Editable</span>'}</td><td><button class="btn sm primary" ${m.locked?'disabled':''} onclick="saveMark('${s.id}','${cid}',${sem})">Save</button></td></tr>`}).join('')}</tbody></table></div></div>`
+}
+function saveMark(sid,cid,sem){
+ const i=document.getElementById('i_'+sid),e=document.getElementById('e_'+sid),iv=Number(i.value),ev=Number(e.value);
+ if(i.value===''||e.value===''||iv<0||iv>30||ev<0||ev>70){toast('Enter valid marks: Internal 0–30, External 0–70.');return}
+ let m=db.marks.find(x=>x.student===sid&&x.course===cid&&Number(x.semester)===Number(sem));
+ if(m?.locked){toast('This record is locked.');return}
+ if(!m){m={student:sid,course:cid,semester:Number(sem),internal:iv,external:ev,locked:false};db.marks.push(m)}else{m.internal=iv;m.external=ev}
+ save();addAudit('Marks saved',`${student(sid)?.name} — ${course(cid)?.name}`);toast('Marks saved successfully.');render()
+}
+function classReportPage(){
+ const mine=db.courses.filter(c=>c.faculty===session.id);let cid=window.repCourse||mine[0]?.id;
+ const rows=db.students.map(s=>{const m=db.marks.find(x=>x.student===s.id&&x.course===cid&&Number(x.semester)===5);const total=m?Number(m.internal)+Number(m.external):null;return {s,m,total,g:total!=null?gradeFor(total):null}}).filter(x=>x.m);
+ const avg=rows.length?rows.reduce((a,x)=>a+x.total,0)/rows.length:0,pass=rows.length?rows.filter(x=>x.g.grade!=='F').length/rows.length*100:0;
+ return pageTitle('Class Performance','Course-wise performance summary for faculty.',
+ `<select class="select" style="width:300px" onchange="window.repCourse=this.value;render()">${mine.map(c=>`<option value="${c.id}" ${c.id===cid?'selected':''}>${esc(c.id)} — ${esc(c.name)}</option>`).join('')}</select><button class="btn secondary" onclick="printReport('class')">Print / PDF</button>`)
+ +`<div class="grid stats">${stat('Students Evaluated',rows.length,'👥')}${stat('Average Marks',avg.toFixed(1),'Σ')}${stat('Pass Percentage',pass.toFixed(0)+'%','✓')}${stat('Topper',rows.sort((a,b)=>b.total-a.total)[0]?.s.name||'—','★')}</div>
+ <div class="card"><div class="tablewrap"><table class="table"><thead><tr><th>Student</th><th>Roll</th><th>Internal</th><th>External</th><th>Total</th><th>Grade</th><th>Point</th></tr></thead><tbody>${rows.sort((a,b)=>b.total-a.total).map(x=>`<tr><td>${esc(x.s.name)}</td><td>${esc(x.s.roll)}</td><td>${x.m.internal}</td><td>${x.m.external}</td><td><b>${x.total}</b></td><td>${x.g.grade}</td><td>${x.g.point}</td></tr>`).join('')}</tbody></table></div></div>`
+}
+function renderStudent(){
+ switch(currentPage){case 'myreport':return studentReportPage();default:return studentDashboard()}
+}
+function studentDashboard(){
+ const s=student(session.id), x=calc(s.id,5), cg=cgpa(s.id);
+ return pageTitle('Student Dashboard','View your semester-wise academic results and downloadable grade report.','<button class="btn primary" onclick="go(\'myreport\')">View Grade Report</button>')
+ +`<div class="grid stats">${stat('Current Semester GPA',x.gpa.toFixed(2),'G')}${stat('Cumulative CGPA',cg.toFixed(2),'★')}${stat('Subjects',x.items.length,'📚')}${stat('Credits',x.credits,'C')}</div>
+ <div class="grid two"><div class="card"><h3>Student Profile</h3><p><b>${esc(s.name)}</b><br>${esc(s.roll)} • ${esc(s.enrol)}<br>${esc(s.department)} • Semester ${s.semester}</p></div>
+ <div class="card"><h3>Result Status</h3><div class="notice successbox">Your dashboard only exposes your own academic records, as required by role-based access control.</div></div></div>`
+}
+function studentReportPage(){
+ const s=student(session.id),sem=window.studentSem||5,x=calc(s.id,sem);
+ return pageTitle('My Grade Report','Semester-wise mark sheet with total marks, grade, GPA and CGPA.',
+ `<select class="select" style="width:120px" onchange="window.studentSem=this.value;render()">${[1,2,3,4,5,6,7,8].map(n=>`<option ${Number(sem)===n?'selected':''}>${n}</option>`).join('')}</select>
+ <button class="btn primary" onclick="printReport('student')">Print / Save PDF</button>`)
+ +`<div class="report" id="studentReport"><div class="report-head"><h2>${esc(db.settings.college)}</h2><div>${esc(db.settings.title)}</div><p>Semester ${sem} Grade Report / Mark Sheet</p></div>
+ <div class="report-meta"><div><b>Name:</b> ${esc(s.name)}</div><div><b>Roll No:</b> ${esc(s.roll)}</div><div><b>Enrollment:</b> ${esc(s.enrol)}</div><div><b>Department:</b> ${esc(s.department)}</div></div>
+ <table><thead><tr><th>Code</th><th>Course / Subject</th><th>Credits</th><th>Internal</th><th>External</th><th>Total</th><th>Grade</th><th>Point</th></tr></thead><tbody>${x.items.map(m=>`<tr><td>${esc(m.c.id)}</td><td>${esc(m.c.name)}</td><td>${m.c.credits}</td><td>${m.internal}</td><td>${m.external}</td><td>${m.total}</td><td>${m.g.grade}</td><td>${m.g.point}</td></tr>`).join('')||'<tr><td colspan="8" style="text-align:center">No published marks for this semester.</td></tr>'}</tbody></table>
+ <div class="summary"><div><span>Semester GPA</span><strong>${x.gpa.toFixed(2)}</strong></div><div><span>Cumulative CGPA</span><strong>${cgpa(s.id).toFixed(2)}</strong></div><div><span>Credits</span><strong>${x.credits}</strong></div></div>
+ </div>`
+}
+function reportsPage(){
+ return pageTitle('Reports & Export','Search, filter and export individual or summary grade reports.',
+ `<button class="btn secondary" onclick="exportCSV()">Export Excel-compatible CSV</button><button class="btn primary" onclick="printReport('admin')">Print / PDF</button>`)
+ +`<div class="card"><div class="toolbar"><input id="reportSearch" class="input" style="max-width:350px" placeholder="Search roll, name or enrollment" oninput="renderReportRows()"><select id="reportSem" class="select" style="max-width:160px" onchange="renderReportRows()"><option value="">All Semesters</option>${[1,2,3,4,5,6,7,8].map(n=>`<option>${n}</option>`).join('')}</select></div><div class="tablewrap"><table class="table"><thead><tr><th>Student</th><th>Roll</th><th>Semester</th><th>GPA</th><th>CGPA</th><th>Report</th></tr></thead><tbody id="reportRows"></tbody></table></div></div>`
+}
+function renderReportRows(){
+ const q=(document.getElementById('reportSearch')?.value||'').toLowerCase(),sem=document.getElementById('reportSem')?.value||'';
+ const rows=[];db.students.forEach(s=>{if(q&&!(`${s.name} ${s.roll} ${s.enrol}`.toLowerCase().includes(q)))return;[...new Set(db.marks.filter(m=>m.student===s.id).map(m=>m.semester))].forEach(se=>{if(sem&&String(se)!==sem)return;rows.push({s,se,x:calc(s.id,se)})})});
+ const body=document.getElementById('reportRows');if(body)body.innerHTML=rows.map(r=>`<tr><td><b>${esc(r.s.name)}</b></td><td>${esc(r.s.roll)}</td><td>${r.se}</td><td>${r.x.gpa.toFixed(2)}</td><td>${cgpa(r.s.id).toFixed(2)}</td><td><button class="btn sm primary" onclick="adminStudentReport('${r.s.id}',${r.se})">View</button></td></tr>`).join('')||'<tr><td colspan="6" class="empty">No records found.</td></tr>'
+}
+function adminStudentReport(sid,sem){const s=student(sid),x=calc(sid,sem);openModal(`<div class="report" id="modalReport"><div class="report-head"><h2>${esc(db.settings.college)}</h2><div>${esc(db.settings.title)}</div><p>Semester ${sem} Grade Report</p></div><div class="report-meta"><div><b>Name:</b> ${esc(s.name)}</div><div><b>Roll:</b> ${esc(s.roll)}</div><div><b>Enrollment:</b> ${esc(s.enrol)}</div><div><b>Department:</b> ${esc(s.department)}</div></div><table><thead><tr><th>Subject</th><th>Credits</th><th>Internal</th><th>External</th><th>Total</th><th>Grade</th><th>Point</th></tr></thead><tbody>${x.items.map(m=>`<tr><td>${esc(m.c.name)}</td><td>${m.c.credits}</td><td>${m.internal}</td><td>${m.external}</td><td>${m.total}</td><td>${m.g.grade}</td><td>${m.g.point}</td></tr>`).join('')}</tbody></table><div class="summary"><div><span>GPA</span><strong>${x.gpa.toFixed(2)}</strong></div><div><span>CGPA</span><strong>${cgpa(sid).toFixed(2)}</strong></div><div><span>Credits</span><strong>${x.credits}</strong></div></div></div><div class="actions" style="margin-top:14px"><button class="btn primary" onclick="window.print()">Print / Save PDF</button><button class="btn secondary" onclick="closeModal()">Close</button></div>`)}
+function openModal(content){document.getElementById('modal').innerHTML=`<div class="modal-card">${content}</div>`;document.getElementById('modal').classList.remove('hidden')}
+function closeModal(){document.getElementById('modal').classList.add('hidden')}
+function openStudent(id){
+ const s=id?student(id):{id:'',name:'',roll:'',enrol:'',department:'Computer Applications',semester:1,email:''};
+ openModal(`<div class="modal-head"><h2>${id?'Edit':'Add'} Student</h2><button class="close" onclick="closeModal()">✕</button></div><form onsubmit="saveStudent(event,'${id||''}')"><div class="formgrid">
+ <div class="field"><label>Student ID</label><input class="input" name="id" value="${esc(s.id)}" required ${id?'readonly':''}></div><div class="field"><label>Full Name</label><input class="input" name="name" value="${esc(s.name)}" required></div>
+ <div class="field"><label>Roll Number</label><input class="input" name="roll" value="${esc(s.roll)}" required></div><div class="field"><label>Enrollment ID</label><input class="input" name="enrol" value="${esc(s.enrol)}" required></div>
+ <div class="field"><label>Department</label><input class="input" name="department" value="${esc(s.department)}" required></div><div class="field"><label>Semester</label><select class="select" name="semester">${[1,2,3,4,5,6,7,8].map(n=>`<option ${Number(s.semester)===n?'selected':''}>${n}</option>`).join('')}</select></div>
+ <div class="field full"><label>Email</label><input class="input" name="email" type="email" value="${esc(s.email)}"></div></div><div class="actions"><button class="btn primary">Save Student</button><button type="button" class="btn secondary" onclick="closeModal()">Cancel</button></div></form>`)
+}
+function saveStudent(e,id){e.preventDefault();const f=new FormData(e.target),o=Object.fromEntries(f);o.semester=Number(o.semester);if(id)Object.assign(student(id),o);else{db.students.push(o);db.users.push({id:o.id,name:o.name,username:o.id,password:'student123',role:'Student',active:true})}save();closeModal();toast('Student saved.');render()}
+function deleteStudent(id){if(!confirm('Delete this student and their marks?'))return;db.students=db.students.filter(s=>s.id!==id);db.users=db.users.filter(u=>u.id!==id);db.marks=db.marks.filter(m=>m.student!==id);save();toast('Student deleted.');render()}
+function openCourse(id){const c=id?course(id):{id:'',name:'',credits:3,faculty:''};openModal(`<div class="modal-head"><h2>${id?'Edit':'Add'} Course</h2><button class="close" onclick="closeModal()">✕</button></div><form onsubmit="saveCourse(event,'${id||''}')"><div class="field"><label>Course Code</label><input class="input" name="id" value="${esc(c.id)}" required ${id?'readonly':''}></div><div class="field"><label>Course Name</label><input class="input" name="name" value="${esc(c.name)}" required></div><div class="field"><label>Credits</label><input class="input" name="credits" type="number" min="1" max="10" value="${c.credits}" required></div><div class="field"><label>Faculty</label><select class="select" name="faculty"><option value="">Unassigned</option>${db.faculty.map(f=>`<option value="${f.id}" ${c.faculty===f.id?'selected':''}>${esc(f.name)}</option>`).join('')}</select></div><div class="actions"><button class="btn primary">Save Course</button><button type="button" class="btn secondary" onclick="closeModal()">Cancel</button></div></form>`)}
+function saveCourse(e,id){e.preventDefault();const o=Object.fromEntries(new FormData(e.target));o.credits=Number(o.credits);if(id)Object.assign(course(id),o);else db.courses.push(o);save();closeModal();toast('Course saved.');render()}
+function deleteCourse(id){if(!confirm('Delete this course and related marks?'))return;db.courses=db.courses.filter(c=>c.id!==id);db.marks=db.marks.filter(m=>m.course!==id);save();render()}
+function openFaculty(id){const f=id?db.faculty.find(x=>x.id===id):{id:'',name:'',department:'Computer Applications',email:''};openModal(`<div class="modal-head"><h2>${id?'Edit':'Add'} Faculty</h2><button class="close" onclick="closeModal()">✕</button></div><form onsubmit="saveFaculty(event,'${id||''}')"><div class="field"><label>Faculty ID</label><input class="input" name="id" value="${esc(f.id)}" required ${id?'readonly':''}></div><div class="field"><label>Name</label><input class="input" name="name" value="${esc(f.name)}" required></div><div class="field"><label>Department</label><input class="input" name="department" value="${esc(f.department)}" required></div><div class="field"><label>Email</label><input class="input" name="email" type="email" value="${esc(f.email)}"></div><div class="actions"><button class="btn primary">Save Faculty</button><button type="button" class="btn secondary" onclick="closeModal()">Cancel</button></div></form>`)}
+function saveFaculty(e,id){e.preventDefault();const o=Object.fromEntries(new FormData(e.target));if(id){Object.assign(db.faculty.find(x=>x.id===id),o);Object.assign(db.users.find(x=>x.id===id),{name:o.name})}else{db.faculty.push(o);db.users.push({id:o.id,name:o.name,username:o.id,password:'faculty123',role:'Faculty',active:true})}save();closeModal();toast('Faculty saved.');render()}
+function toggleFaculty(id){const u=db.users.find(x=>x.id===id);u.active=!u.active;save();render()}
+function assignFaculty(cid,fid){course(cid).faculty=fid;save();toast('Faculty assignment updated.');render()}
+function openGrade(idx){const g=idx==null?{min:0,grade:'',point:0}:db.grading[idx];openModal(`<div class="modal-head"><h2>Grading Rule</h2><button class="close" onclick="closeModal()">✕</button></div><form onsubmit="saveGrade(event,${idx==null?-1:idx})"><div class="formgrid"><div class="field"><label>Minimum Percentage</label><input class="input" name="min" type="number" min="0" max="100" value="${g.min}" required></div><div class="field"><label>Grade</label><input class="input" name="grade" value="${esc(g.grade)}" required></div><div class="field"><label>Grade Point</label><input class="input" name="point" type="number" min="0" max="10" step=".1" value="${g.point}" required></div></div><div class="actions"><button class="btn primary">Save Rule</button><button type="button" class="btn secondary" onclick="closeModal()">Cancel</button></div></form>`)}
+function saveGrade(e,idx){e.preventDefault();const o=Object.fromEntries(new FormData(e.target));o.min=Number(o.min);o.point=Number(o.point);if(idx<0)db.grading.push(o);else db.grading[idx]=o;save();closeModal();toast('Grading rule updated.');render()}
+function filterTable(id,q){q=q.toLowerCase();document.querySelectorAll('#'+id+' tbody tr').forEach(tr=>tr.style.display=tr.textContent.toLowerCase().includes(q)?'':'none')}
+function exportCSV(){
+ const rows=[['Student','Roll','Enrollment','Semester','Course','Credits','Internal','External','Total','Grade','Grade Point']];
+ db.marks.forEach(m=>{const s=student(m.student),c=course(m.course),g=gradeFor(Number(m.internal)+Number(m.external));rows.push([s?.name,s?.roll,s?.enrol,m.semester,c?.name,c?.credits,m.internal,m.external,Number(m.internal)+Number(m.external),g.grade,g.point])});
+ const csv=rows.map(r=>r.map(v=>`"${String(v??'').replace(/"/g,'""')}"`).join(',')).join('\\n');const a=document.createElement('a');a.href='data:text/csv;charset=utf-8,'+encodeURIComponent(csv);a.download='college_grade_report_export.csv';a.click();toast('CSV export generated.')}
+function printReport(type){window.print()}
+function seedReset(){if(confirm('Reset demo data?')){db=structuredClone(initial);save();render()}}
+render();
+</script>
+</body>
+</html>
